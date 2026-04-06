@@ -13,82 +13,72 @@
     node distance=1cm and 1cm
 ]
 
-% ---------------------------
-% 输入层（保持不变）
-% ---------------------------
-% \foreach \i/\name in {1/y_1, 2/y_2, 3/y_3, 4/y_{n-1}, 5/y_n} {
-%     \node[input] (in\i) at (\i, 0) {\i};
-%     \node[below=2pt of in\i] {$\name$};
-% }
-
-\node[input] (in1) at (1, 0) {1};
-\node[below=2pt of in1] {$y_1$};
-
-\node[input] (in2) at (2, 0) {2};
-\node[below=2pt of in2] {$y_2$};
-
-\node[draw=none] (in3) at (3, 0) {$\cdots$};
-% \node[below=7pt of in4] {$y_{n - 1}$};
-
-\node[input, font=\scriptsize, inner sep=0pt] (in4) at (4, 0) {$m\!-1$};
-\node[below=2pt of in4] {$y_{m-1}$};
-
-\node[input] (in5) at (5, 0) {$m$};
-\node[below=2pt of in5] {$y_m$};
-
-
-
-% 设置统一的水平偏移量，用于“省略”节点间距
-\def\dx{1.9}
+% 设置统一偏移量
+\def\dx{2.4}   % 基础层间距（整体左右间距调小）
+\def\dy{-1.1}  % 同一层节点的竖向间距（负值表示向下）
 
 % ---------------------------
-% 第一隐藏层（设在 y=2.0）：只显示第1个和最后一个节点，中间用省略符号“$\cdots$”表示
+% 输入层（最左）
 % ---------------------------
-% 第一个隐藏层节点
-\node[hidden] (h11) at (0, 2.0) {1};
-\node[hidden] (h12) at ($(h11)+({\dx},0)$) {2};
-\node[draw=none] (h1dots) at ($(h11)+(1.6*\dx,0)$) {$\cdots$};
-\node[hidden] (h14) at ($(h11)+({2.2*\dx},0)$) {63};
-\node[hidden] (h15) at ($(h11)+({3.2*\dx},0)$) {64};
+\node[input] (in1) at (0, 4.0) {1};
+\node[left=2pt of in1] {$x_1$};
 
-% ---------------------------
-% 第二隐藏层（设在 y=3.8）：同样只显示第1个和最后一个节点，用省略符号表示中间内容
-% ---------------------------
-\node[hidden] (h21) at (0, 3.8) {1};
-\node[hidden] (h22) at ($(h21)+({1*\dx},0)$) {2};
-\node[draw=none] (h2dots) at ($(h21)+(1.6*\dx,0)$) {$\cdots$};
-\node[hidden] (h24) at ($(h21)+({2.2*\dx},0)$) {63};
-\node[hidden] (h25) at ($(h21)+({3.2*\dx},0)$) {64};
+\node[input] (in2) at ($(in1)+(0,\dy)$) {2};
+\node[left=2pt of in2] {$x_2$};
 
-% ---------------------------
-% 第三隐藏层（保持原来4个圆圈，此处均匀分布，设在 y=5.6）
-% ---------------------------
-% \foreach \i in {1,2,3,4} {
-%     \node[hidden] (h3\i) at ({(\i-1)*\dx},5.6) {\i};
-% }
+% 压缩第2个与倒数第2个标签间距
+\node[draw=none] (in3) at ($(in1)+(0,1.75*\dy)$) {$\vdots$};
 
-\node[hidden] (h31) at (0, 5.6) {1};
-\node[hidden] (h32) at ($(h31)+({1*\dx},0)$) {2};
-\node[draw=none] (h3dots) at ($(h31)+(1.6*\dx,0)$) {$\cdots$};
-\node[hidden] (h34) at ($(h31)+({2.2*\dx},0)$) {63};
-\node[hidden] (h35) at ($(h31)+({3.2*\dx},0)$) {64};
+\node[input, font=\scriptsize, inner sep=0pt] (in4) at ($(in1)+(0,2.55*\dy)$) {$n\!-1$};
+\node[left=2pt of in4] {$x_{n-1}$};
+
+\node[input] (in5) at ($(in4)+(0,\dy)$) {$n$};
+\node[left=2pt of in5] {$x_n$};
 
 % ---------------------------
-% 输出层（改为4个圆圈，不使用省略符号，设在 y=7.4）
+% 第一隐藏层
 % ---------------------------
-\node[output] (out1) at (1.01,7.4) {1};
-\node[above=2pt of out1] {$x_1$};
+\node[hidden] (h11) at (\dx, 3.8) {1};
+\node[hidden] (h12) at ($(h11)+(0,\dy)$) {2};
+\node[draw=none] (h1dots) at ($(h11)+(0,1.5*\dy)$) {$\vdots$};
+\node[hidden] (h14) at ($(h11)+(0,2.2*\dy)$) {63};
+\node[hidden] (h15) at ($(h11)+(0,3.2*\dy)$) {64};
 
-\node[output] (out2) at (2.02,7.4) {2};
-\node[above=2pt of out2] {$x_2$};
+% ---------------------------
+% 第二隐藏层
+% ---------------------------
+\node[hidden] (h21) at ({2*\dx}, 3.8) {1};
+\node[hidden] (h22) at ($(h21)+(0,\dy)$) {2};
+\node[draw=none] (h2dots) at ($(h21)+(0,1.5*\dy)$) {$\vdots$};
+\node[hidden] (h24) at ($(h21)+(0,2.2*\dy)$) {63};
+\node[hidden] (h25) at ($(h21)+(0,3.2*\dy)$) {64};
 
-\node[draw=none] (outdots) at (3.03,7.4) {$\cdots$};
+% ---------------------------
+% 第三隐藏层
+% ---------------------------
+\node[hidden] (h31) at ({3*\dx}, 3.8) {1};
+\node[hidden] (h32) at ($(h31)+(0,\dy)$) {2};
+\node[draw=none] (h3dots) at ($(h31)+(0,1.5*\dy)$) {$\vdots$};
+\node[hidden] (h34) at ($(h31)+(0,2.2*\dy)$) {63};
+\node[hidden] (h35) at ($(h31)+(0,3.2*\dy)$) {64};
 
-\node[output, font=\scriptsize, inner sep=0pt] (out4) at (4.04,7.4) {$n\!-1$};
-\node[above=2pt of out4] {$x_{n-1}$};
+% ---------------------------
+% 输出层（最右）
+% ---------------------------
+\node[output] (out1) at ({4*\dx},4.0) {1};
+\node[right=2pt of out1] {$y_1$};
 
-\node[output] (out5) at (5.05,7.4) {$n$};
-\node[above=2pt of out5] {$x_n$};
+\node[output] (out2) at ($(out1)+(0,\dy)$) {2};
+\node[right=2pt of out2] {$y_2$};
+
+% 压缩第2个与倒数第2个标签间距
+\node[draw=none] (outdots) at ($(out1)+(0,1.75*\dy)$) {$\vdots$};
+
+\node[output, font=\scriptsize, inner sep=0pt] (out4) at ($(out1)+(0,2.55*\dy)$) {$m\!-1$};
+\node[right=2pt of out4] {$y_{m-1}$};
+
+\node[output] (out5) at ($(out4)+(0,\dy)$) {$m$};
+\node[right=2pt of out5] {$y_m$};
 
 % % ---------------------------
 % % bias 节点（保持不变）
@@ -101,45 +91,45 @@
 % ---------------------------
 % 隐藏层标记及框
 % ---------------------------
-\node[rotate=270, font=\small] at (6.8, 3.8) {Hidden Layer};
-\draw[dashed, thick] (-0.6,1.3) rectangle (7.1,6.3);
+\node[font=\small] at ({2.0*\dx}, 4.9) {Hidden Layer};
+\draw[dashed, thick] ({0.68*\dx}, -0.8) rectangle ({3.32*\dx}, 4.7);
 
 % ---------------------------
 % 连接线：输入层到第一隐藏层
 % ---------------------------
 \foreach \i in {1,2,4,5} {
-    % 从每个输入节点连接到 h11 和 h1last 两个节点
-    \draw (in\i.north) -- (h11.south);
-    \draw (in\i.north) -- (h12.south);
-    \draw (in\i.north) -- (h14.south);
-    \draw (in\i.north) -- (h15.south);
+    \draw (in\i.east) -- (h11.west);
+    \draw (in\i.east) -- (h12.west);
+    \draw (in\i.east) -- (h14.west);
+    \draw (in\i.east) -- (h15.west);
 }
 
 % ---------------------------
 % 连接线：第一隐藏层到第二隐藏层
 % ---------------------------
-% 这里用 h11 与 h1last 分别连接到第二隐藏层的两个显示节点
 \foreach \source in {h11, h12, h14, h15} {
-    \draw (\source.north) -- (h21.south);
-    \draw (\source.north) -- (h22.south);
-    \draw (\source.north) -- (h24.south);
-    \draw (\source.north) -- (h25.south);
+    \draw (\source.east) -- (h21.west);
+    \draw (\source.east) -- (h22.west);
+    \draw (\source.east) -- (h24.west);
+    \draw (\source.east) -- (h25.west);
 }
 
 % ---------------------------
-% 第二隐藏层与第三隐藏层之间：用竖向省略符号表示（4个）
+% 连接线：第二隐藏层到第三隐藏层
 % ---------------------------
-\node[draw=none] (layer23dots1) at ($(h21)!0.5!(h31)+(0,0.1)$) {$\vdots$};
-\node[draw=none] (layer23dots2) at ($(h22)!0.5!(h32)+(0,0.1)$) {$\vdots$};
-\node[draw=none] (layer23dots3) at ($(h24)!0.5!(h34)+(0,0.1)$) {$\vdots$};
-\node[draw=none] (layer23dots4) at ($(h25)!0.5!(h35)+(0,0.1)$) {$\vdots$};
+\foreach \source in {h21, h22, h24, h25} {
+    \draw (\source.east) -- (h31.west);
+    \draw (\source.east) -- (h32.west);
+    \draw (\source.east) -- (h34.west);
+    \draw (\source.east) -- (h35.west);
+}
 
 % ---------------------------
 % 连接线：第三隐藏层到输出层
 % ---------------------------
 \foreach \i in {1,2,4,5} {
     \foreach \j in {1,2,4,5} {
-        \draw (h3\i.north) -- (out\j.south);
+        \draw (h3\i.east) -- (out\j.west);
     }
 }
 
